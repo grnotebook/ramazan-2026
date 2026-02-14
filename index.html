@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рамазон 2026 - Тақвими намоз</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="moon-phase"></div>
+            <h1>🌙 Рамазон 1447 / 2026 🌙</h1>
+            <p>Тақвими моҳи шарифи Рамазон</p>
+        </div>
+
+        <!-- Mode Buttons -->
+        <div class="mode-toggle">
+            <button class="mode-btn tj active" onclick="setMode('tj')">🇹🇯 Тоҷикистон</button>
+            <button class="mode-btn ru" onclick="setMode('ru')">🇷🇺 Россия</button>
+        </div>
+
+        <!-- City Buttons -->
+        <div id="cityButtons" class="city-buttons"></div>
+
+        <!-- Weather Widget -->
+        <div class="weather-widget" id="weatherWidget">
+            <div class="weather-info">
+                <div class="weather-icon">☀️</div>
+                <div>
+                    <div class="weather-temp" id="temperature">--°C</div>
+                    <div class="weather-city" id="cityName">Душанбе</div>
+                    <div class="weather-desc" id="weatherDesc">--</div>
+                </div>
+            </div>
+            <div class="prayer-times-small">
+                <span>Фаҷр: <span id="todayFajr">5:38</span></span>
+                <span>Мағриб: <span id="todayMaghrib">18:02</span></span>
+            </div>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown-section">
+            <div class="countdown-title">⏳ То Рамазон мондааст:</div>
+            <div class="countdown-timer" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Рӯз</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Соат</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Дақиқа</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Сония</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tasbih Section -->
+        <div class="tasbih-section">
+            <div class="tasbih-title">📿 Тасбеҳи электронӣ</div>
+            <div class="tasbih-counter">
+                <div class="counter-display" id="counter">0</div>
+                <div class="counter-buttons">
+                    <button class="counter-btn" onclick="decrementCounter()">-</button>
+                    <button class="counter-btn" onclick="incrementCounter()">+</button>
+                    <button class="counter-btn" onclick="resetCounter()">↺</button>
+                </div>
+            </div>
+            <div class="zikr-buttons">
+                <button class="zikr-btn active" onclick="setZikr('subhanallah', this)">سبحان الله (33)</button>
+                <button class="zikr-btn" onclick="setZikr('alhamdulillah', this)">الحمد لله (33)</button>
+                <button class="zikr-btn" onclick="setZikr('allahuakbar', this)">الله أكبر (34)</button>
+            </div>
+        </div>
+
+        <!-- Qibla Compass -->
+        <div class="qibla-section">
+            <h3>🕋 Қибланамо</h3>
+            <div class="compass" id="compass">
+                <div class="compass-needle" id="compassNeedle"></div>
+            </div>
+            <p>Самти қибла: <span id="qiblaDirection">--°</span></p>
+            <button class="download-btn" onclick="getQiblaDirection()">🎯 Ёфтани самт</button>
+        </div>
+
+        <!-- Dua -->
+        <div class="dua-section">
+            <div class="dua-arabic">اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</div>
+            <div class="dua-translation">"О Аллах, ради Тебя я постился и Твоим уделом я разговляюсь"</div>
+            <button class="audio-btn" onclick="playDua()">🔊 Гӯш кардан</button>
+        </div>
+
+        <!-- Prayer Table -->
+        <div id="tableContainer" class="table-container"></div>
+
+        <!-- Download Section -->
+        <div class="download-section">
+            <button class="download-btn" onclick="downloadPDF()">📥 Боргирии PDF</button>
+            <button class="download-btn" onclick="shareWhatsApp()">📱 Фиристодан ба WhatsApp</button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <small>Сайт аз тарафи Абдукаримзода Талабшо сохта шудааст / Сайт создан Абдукаримзода Талабшо</small>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
